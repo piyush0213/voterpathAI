@@ -1,0 +1,17 @@
+{
+  "name": "voterpath-ai",
+  "version": "1.0.0",
+  "description": "VoterPath AI — Hyper-personalized Indian election process assistant",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+    "build": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["election", "india", "voter", "ai", "gemini"],
+  "license": "MIT"
+}

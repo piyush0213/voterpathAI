@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ──────────────────────────────────────── */
+:root {
+  --saffron: #FF6B00;
+  --india-green: #138808;
+  --india-navy: #1A237E;
+  --bg-light: #FAFBFC;
+  --bg-dark: #0F1117;
+  --surface-dark: #1A1D2E;
+  --surface-dark-2: #242840;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 107, 0, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 0, 0.3);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 0, 0.5);
+}
+
+body {
+  @apply bg-white dark:bg-[#0F1117] text-gray-900 dark:text-gray-100 transition-colors duration-300;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+/* ─── Loading Skeleton ──────────────────────────────────── */
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-gray-200 dark:bg-gray-700 rounded-lg;
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.3) 50%,
+      rgba(255,255,255,0) 100%
+    );
+  }
+
+  .dark .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.05) 50%,
+      rgba(255,255,255,0) 100%
+    );
+  }
+
+  /* Glass morphism utility */
+  .glass {
+    @apply bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-dark {
+    @apply bg-gray-900/80 backdrop-blur-xl;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Tricolor gradient bar */
+  .tricolor-bar {
+    background: linear-gradient(90deg, #FF6B00 0%, #FF6B00 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%);
+    height: 3px;
+  }
+
+  /* Typing indicator dots */
+  .typing-dot {
+    @apply w-2 h-2 rounded-full bg-saffron-500;
+    animation: typing 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-xl;
+    box-shadow: 0 20px 60px -15px rgba(255, 107, 0, 0.15);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FF6B00, #138808);
+  }
+
+  .text-gradient-saffron {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FF6B00, #FB923C);
+  }
+}
+
+/* ─── India Map Background (CSS-only) ────────────────────── */
+.india-map-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.india-map-bg::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 700px;
+  opacity: 0.03;
+  background: radial-gradient(ellipse at 45% 35%, var(--saffron) 0%, transparent 50%),
+              radial-gradient(ellipse at 55% 65%, var(--india-green) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, var(--india-navy) 0%, transparent 40%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.dark .india-map-bg::before {
+  opacity: 0.08;
+}
+
+/* ─── Animated gradient orbs ─────────────────────────────── */
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+.dark .gradient-orb {
+  opacity: 0.1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Flip Card ──────────────────────────────────────────── */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ─── Chat Messages Markdown ─────────────────────────────── */
+.chat-message p {
+  @apply mb-2 leading-relaxed;
+}
+
+.chat-message ul, .chat-message ol {
+  @apply mb-3 ml-4;
+}
+
+.chat-message li {
+  @apply mb-1;
+}
+
+.chat-message strong {
+  @apply font-semibold text-saffron-600 dark:text-saffron-400;
+}
+
+.chat-message code {
+  @apply px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-sm font-mono;
+}
+
+.chat-message a {
+  @apply text-india-navy dark:text-saffron-400 underline underline-offset-2 hover:text-saffron-500 transition-colors;
+}
